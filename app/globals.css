@@ -1,0 +1,251 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap');
+
+@layer base {
+  :root {
+    /* Dharvi Closets Brand Colors */
+    --blush: 349 100% 87%;      /* #FFB6C1 - Soft Blush Pink */
+    --blush-dark: 349 80% 75%;
+    --cream: 40 100% 97%;       /* #FFF8F0 - Cream White */
+    --gold: 46 100% 50%;       /* #D4AF37 - Gold Accent */
+    --gold-dark: 46 70% 40%;
+    --lavender: 270 60% 80%;    /* #D8BFD8 - Lavender */
+    --lavender-dark: 270 50% 65%;
+    --beige: 30 30% 95%;       /* #FAF0E6 - Beige Neutral */
+    --beige-dark: 30 25% 90%;
+
+    /* Base Theme */
+    --background: var(--cream);
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    /* Primary - Blush Pink */
+    --primary: var(--blush);
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Gold */
+    --secondary: var(--gold);
+    --secondary-foreground: 0 0% 10%;
+
+    /* Accent - Lavender */
+    --accent: var(--lavender);
+    --accent-foreground: 0 0% 20%;
+
+    /* Status Colors */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 48 96% 53%;
+    --warning-foreground: 0 0% 10%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* UI Colors */
+    --muted: var(--beige);
+    --muted-foreground: 0 0% 45%;
+    --border: 30 20% 85%;
+    --input: 0 0% 100%;
+    --ring: var(--blush);
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 20 10% 8%;
+    --foreground: 40 30% 95%;
+    --card: 20 10% 12%;
+    --card-foreground: 40 30% 95%;
+    --popover: 20 10% 12%;
+    --popover-foreground: 40 30% 95%;
+    --primary: var(--blush-dark);
+    --primary-foreground: 0 0% 100%;
+    --secondary: var(--gold-dark);
+    --secondary-foreground: 0 0% 100%;
+    --accent: var(--lavender-dark);
+    --accent-foreground: 0 0% 100%;
+    --muted: 20 10% 15%;
+    --muted-foreground: 30 20% 60%;
+    --border: 20 10% 20%;
+    --input: 20 10% 15%;
+    --ring: var(--blush-dark);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-beige-50;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-blush-300 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-blush-400;
+  }
+}
+
+@layer utilities {
+  /* Blush Pink Scale */
+  .bg-blush-50 { background-color: hsl(349 100% 97%); }
+  .bg-blush-100 { background-color: hsl(349 100% 94%); }
+  .bg-blush-200 { background-color: hsl(349 100% 90%); }
+  .bg-blush-300 { background-color: hsl(349 100% 87%); }
+  .bg-blush-400 { background-color: hsl(349 95% 83%); }
+  .bg-blush-500 { background-color: hsl(349 100% 87%); }
+  .bg-blush-600 { background-color: hsl(349 80% 75%); }
+  .bg-blush-700 { background-color: hsl(349 70% 65%); }
+  .bg-blush-800 { background-color: hsl(349 70% 55%); }
+  .bg-blush-900 { background-color: hsl(349 70% 45%); }
+
+  .text-blush-50 { color: hsl(349 100% 97%); }
+  .text-blush-100 { color: hsl(349 100% 94%); }
+  .text-blush-200 { color: hsl(349 100% 90%); }
+  .text-blush-300 { color: hsl(349 100% 87%); }
+  .text-blush-400 { color: hsl(349 95% 83%); }
+  .text-blush-500 { color: hsl(349 100% 87%); }
+  .text-blush-600 { color: hsl(349 80% 75%); }
+  .text-blush-700 { color: hsl(349 70% 65%); }
+  .text-blush-800 { color: hsl(349 70% 55%); }
+  .text-blush-900 { color: hsl(349 70% 45%); }
+
+  /* Gold Scale */
+  .bg-gold-50 { background-color: hsl(46 100% 97%); }
+  .bg-gold-100 { background-color: hsl(46 100% 92%); }
+  .bg-gold-200 { background-color: hsl(46 100% 85%); }
+  .bg-gold-300 { background-color: hsl(46 100% 75%); }
+  .bg-gold-400 { background-color: hsl(46 100% 60%); }
+  .bg-gold-500 { background-color: hsl(46 100% 50%); }
+  .bg-gold-600 { background-color: hsl(46 90% 45%); }
+  .bg-gold-700 { background-color: hsl(46 80% 40%); }
+  .bg-gold-800 { background-color: hsl(46 70% 35%); }
+  .bg-gold-900 { background-color: hsl(46 60% 30%); }
+
+  .text-gold-50 { color: hsl(46 100% 97%); }
+  .text-gold-100 { color: hsl(46 100% 92%); }
+  .text-gold-200 { color: hsl(46 100% 85%); }
+  .text-gold-300 { color: hsl(46 100% 75%); }
+  .text-gold-400 { color: hsl(46 100% 60%); }
+  .text-gold-500 { color: hsl(46 100% 50%); }
+  .text-gold-600 { color: hsl(46 90% 45%); }
+  .text-gold-700 { color: hsl(46 80% 40%); }
+  .text-gold-800 { color: hsl(46 70% 35%); }
+  .text-gold-900 { color: hsl(46 60% 30%); }
+
+  /* Cream Scale */
+  .bg-cream-50 { background-color: hsl(40 100% 99%); }
+  .bg-cream-100 { background-color: hsl(40 100% 97%); }
+  .bg-cream-200 { background-color: hsl(40 100% 95%); }
+  .bg-cream-300 { background-color: hsl(40 80% 93%); }
+
+  .text-cream-50 { color: hsl(40 100% 99%); }
+  .text-cream-100 { color: hsl(40 100% 97%); }
+  .text-cream-200 { color: hsl(40 100% 95%); }
+  .text-cream-300 { color: hsl(40 80% 93%); }
+
+  /* Lavender Scale */
+  .bg-lavender-50 { background-color: hsl(270 60% 97%); }
+  .bg-lavender-100 { background-color: hsl(270 60% 93%); }
+  .bg-lavender-200 { background-color: hsl(270 60% 87%); }
+  .bg-lavender-300 { background-color: hsl(270 60% 80%); }
+  .bg-lavender-400 { background-color: hsl(270 55% 73%); }
+
+  .text-lavender-50 { color: hsl(270 60% 97%); }
+  .text-lavender-100 { color: hsl(270 60% 93%); }
+  .text-lavender-200 { color: hsl(270 60% 87%); }
+  .text-lavender-300 { color: hsl(270 60% 80%); }
+  .text-lavender-400 { color: hsl(270 55% 73%); }
+
+  /* Beige Scale */
+  .bg-beige-50 { background-color: hsl(30 100% 99%); }
+  .bg-beige-100 { background-color: hsl(30 50% 97%); }
+  .bg-beige-200 { background-color: hsl(30 30% 95%); }
+  .bg-beige-300 { background-color: hsl(30 25% 90%); }
+  .bg-beige-400 { background-color: hsl(30 20% 85%); }
+
+  .text-beige-50 { color: hsl(30 100% 99%); }
+  .text-beige-100 { color: hsl(30 50% 97%); }
+  .text-beige-200 { color: hsl(30 30% 95%); }
+  .text-beige-300 { color: hsl(30 25% 90%); }
+  .text-beige-400 { color: hsl(30 20% 85%); }
+
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes scaleIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* Font utilities */
+  .font-serif {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  }
+
+  .font-sans {
+    font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-white/80 backdrop-blur-md;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blush-500 via-gold-500 to-lavender-400;
+  }
+}
+
+/* Section styling */
+.section-title {
+  @apply text-3xl md:text-4xl font-serif font-bold text-gray-800 mb-2;
+}
+
+.section-subtitle {
+  @apply text-lg text-gray-600 mb-8;
+}
