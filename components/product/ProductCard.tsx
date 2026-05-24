@@ -37,6 +37,10 @@ export function ProductCard({ product, language = 'en', onWishlistToggle, isWish
     : discountPercentage;
 
   const productName = language === 'ta' && product.name_ta ? product.name_ta : product.name;
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919876543210';
+  const whatsappMessage = encodeURIComponent(
+    `Hi Dharvi Closets, I want to order:\nProduct: ${productName}\nSKU: ${product.sku}\nSize: (please specify)\nColor: (please specify)\nPrice: ₹${product.price}`
+  );
 
   return (
     <motion.div
@@ -94,10 +98,15 @@ export function ProductCard({ product, language = 'en', onWishlistToggle, isWish
 
           <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
             <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/50 to-transparent">
-              <button className="w-full bg-green-500 hover:bg-green-600 text-white py-2.5 rounded-xl font-medium transition-colors flex items-center justify-center gap-2">
+              <a
+                href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex bg-green-500 hover:bg-green-600 text-white py-2.5 rounded-xl font-medium transition-colors flex items-center justify-center gap-2"
+              >
                 <MessageCircle className="w-4 h-4" />
                 WhatsApp Order
-              </button>
+              </a>
             </div>
           </div>
         </div>

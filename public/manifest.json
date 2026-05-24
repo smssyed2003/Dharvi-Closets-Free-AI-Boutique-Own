@@ -1,0 +1,16 @@
+{
+  "name": "Dharvi Closets",
+  "short_name": "Dharvi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF7F6",
+  "theme_color": "#FFF7F6",
+  "description": "Elegant boutique storefront — Dharvi Closets",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

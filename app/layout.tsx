@@ -31,7 +31,19 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>{children}</body>
+      <head>
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#FFF7F6" />
+      </head>
+      <body className={inter.className}>
+        {children}
+        <script
+          // Register a minimal service worker for basic offline caching
+          dangerouslySetInnerHTML={{
+            __html: `if ('serviceWorker' in navigator) { window.addEventListener('load', function() { navigator.serviceWorker.register('/sw.js').catch(()=>{}); }); }`,
+          }}
+        />
+      </body>
     </html>
   );
 }
